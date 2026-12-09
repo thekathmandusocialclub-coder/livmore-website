@@ -460,6 +460,44 @@
             color: var(--ink-soft);
         }
 
+        select {
+            width: 100%;
+            padding: 10px 28px 9px 0;
+            border: none;
+            border-bottom: 1px solid var(--ink);
+            border-radius: 0;
+            background-color: transparent;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%233a302a' stroke-width='1.2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 4px center;
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 17px;
+            font-weight: 300;
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-bottom-color: var(--rust);
+            box-shadow: 0 1px 0 var(--rust);
+        }
+
+        select:focus-visible {
+            outline: 2px solid var(--rust);
+            outline-offset: 3px;
+        }
+
+        .total {
+            margin: 12px 0 0;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 20px;
+            color: var(--ink);
+        }
+
         /* ---------- Footer ---------- */
 
         footer {
@@ -705,6 +743,21 @@
                     required
                 >
 
+                <label for="seats">Number of seats *</label>
+                <select id="seats" required>
+                    <option value="1">1 seat</option>
+                    <option value="2">2 seats</option>
+                    <option value="3">3 seats</option>
+                    <option value="4">4 seats</option>
+                    <option value="5">5 seats</option>
+                    <option value="6">6 seats</option>
+                    <option value="7">7 seats</option>
+                    <option value="8">8 seats</option>
+                    <option value="9">9 seats</option>
+                    <option value="10">10 seats</option>
+                </select>
+                <p class="total" id="total" aria-live="polite"></p>
+
                 <label for="occupation">Occupation (optional)</label>
                 <input type="text" id="occupation">
 
@@ -757,6 +810,22 @@
     const button = document.getElementById("submitButton");
     const message = document.getElementById("message");
 
+    // SEATS — change these if the price or the seat limit changes
+    const TICKET_PRICE = 500;
+    const MAX_SEATS = 10;
+
+    const seatsSelect = document.getElementById("seats");
+    const totalLine = document.getElementById("total");
+
+    function updateTotal() {
+        const seats = Number(seatsSelect.value) || 1;
+        totalLine.textContent =
+            "Total to pay: NPR " + (seats * TICKET_PRICE).toLocaleString("en-US");
+    }
+
+    seatsSelect.addEventListener("change", updateTotal);
+    updateTotal();
+
     form.addEventListener("submit", function(event) {
         event.preventDefault();
 
@@ -768,6 +837,16 @@
             message.textContent =
                 "You must be at least 18 years old to register for Livmore.";
             ageInput.focus();
+            return;
+        }
+
+        // SEATS VALIDATION — FRONTEND
+        const seats = Number(seatsSelect.value);
+
+        if (!Number.isInteger(seats) || seats < 1 || seats > MAX_SEATS) {
+            message.textContent =
+                "Please choose between 1 and " + MAX_SEATS + " seats.";
+            seatsSelect.focus();
             return;
         }
 
@@ -809,6 +888,7 @@
                 email: document.getElementById("email").value.trim(),
                 phone: document.getElementById("phone").value.trim(),
                 age: age,
+                seats: seats,
                 occupation: document.getElementById("occupation").value.trim(),
                 paymentScreenshot: reader.result,
                 website: ""
