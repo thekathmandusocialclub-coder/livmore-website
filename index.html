@@ -498,6 +498,67 @@
             color: var(--ink);
         }
 
+        .pay {
+            margin-top: 40px;
+            padding: 30px 24px 26px;
+            background: var(--paper);
+            border: 1px solid var(--rule);
+            text-align: center;
+        }
+
+        .pay h3 {
+            margin: 0 0 10px;
+            font-family: var(--serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: 28px;
+            line-height: 1.15;
+        }
+
+        .pay p {
+            max-width: 40ch;
+            margin: 0 auto 14px;
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: var(--ink-soft);
+        }
+
+        .pay .qr {
+            display: block;
+            width: 240px;
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            margin: 18px auto 14px;
+            border: 1px solid #111;
+            image-rendering: pixelated;
+        }
+
+        .pay .amount {
+            margin: 0 auto 6px;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 22px;
+            color: var(--ink);
+        }
+
+        .pay .save {
+            display: inline-block;
+            margin-top: 4px;
+            font-family: var(--serif);
+            font-size: 16px;
+            letter-spacing: 0.08em;
+            color: var(--ink);
+            text-decoration: none;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 1px;
+        }
+
+        .pay .save:hover {
+            color: var(--rust);
+            border-bottom-color: var(--rust);
+        }
+
         /* ---------- Footer ---------- */
 
         footer {
@@ -761,7 +822,19 @@
                 <label for="occupation">Occupation (optional)</label>
                 <input type="text" id="occupation">
 
-                <label for="screenshot">Payment Screenshot *</label>
+                <div class="pay">
+                    <h3>Pay by QR</h3>
+                    <p>
+                        Scan this code with your banking or wallet app and pay the
+                        amount below. Then take a screenshot of the payment
+                        confirmation and upload it in the next field.
+                    </p>
+                    <img class="qr" src="data:image/png;base64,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" alt="Livmore payment QR code">
+                    <p class="amount" id="payAmount"></p>
+                    <a class="save" href="data:image/png;base64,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" download="livmore-payment-qr.png">Save QR code</a>
+                </div>
+
+                <label for="screenshot">Payment confirmation screenshot *</label>
                 <input
                     type="file"
                     id="screenshot"
@@ -819,8 +892,12 @@
 
     function updateTotal() {
         const seats = Number(seatsSelect.value) || 1;
-        totalLine.textContent =
-            "Total to pay: NPR " + (seats * TICKET_PRICE).toLocaleString("en-US");
+        const amount = (seats * TICKET_PRICE).toLocaleString("en-US");
+        totalLine.textContent = "Total to pay: NPR " + amount;
+        const payAmount = document.getElementById("payAmount");
+        if (payAmount) {
+            payAmount.textContent = "Amount to pay: NPR " + amount;
+        }
     }
 
     seatsSelect.addEventListener("change", updateTotal);
